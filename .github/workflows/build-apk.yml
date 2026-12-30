@@ -12,8 +12,9 @@ jobs:
       - name: Descompactar ZIP se ele estiver na raiz
         run: |
           if [ ! -f settings.gradle ]; then
-            ZIP=$(ls *.zip 2>/dev/null | head -n 1)
-            if [ -n "$ZIP" ]; then echo "Descompactando $ZIP"; unzip -o "$ZIP" -d .; fi
+            for ZIP in *.zip; do
+              if [ -f "$ZIP" ]; then echo "Descompactando $ZIP"; unzip -o "$ZIP" -d .; break; fi
+            done
           fi
           if [ ! -f settings.gradle ] && [ -f laa-noticias/settings.gradle ]; then
             cp -r laa-noticias/. ./
